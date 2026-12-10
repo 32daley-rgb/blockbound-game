@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#122019">
+  <meta name="description" content="Blockbound is a free first-person voxel sandbox. Explore, build, and play your way.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <title>Blockbound — Voxel Sandbox</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <canvas id="game" aria-label="Blockbound voxel world"></canvas>
+  <div class="vignette" aria-hidden="true"></div>
+  <header class="brand"><span class="brand-mark">B</span><span>BLOCKBOUND</span></header>
+
+  <section class="status panel" aria-label="Player status">
+    <div class="status-title"><span id="modeName">SURVIVAL</span><button id="modeMenuButton" class="icon-button" title="Choose game mode" aria-label="Choose game mode">☰</button></div>
+    <div class="meter-row"><span>HEALTH</span><span id="healthValue">100</span></div>
+    <div class="meter"><div id="healthBar" class="meter-fill health-fill"></div></div>
+    <div class="meter-row"><span>HUNGER</span><span id="hungerValue">100</span></div>
+    <div class="meter"><div id="hungerBar" class="meter-fill hunger-fill"></div></div>
+    <div class="world-status"><span class="sun-icon">☀</span><span id="worldTime">DAY</span><span id="position">0, 0</span></div>
+  </section>
+
+  <section id="modeMenu" class="mode-menu panel" aria-label="Game modes">
+    <div class="menu-heading">GAME MODE <button id="closeModeMenu" class="icon-button" aria-label="Close mode menu">×</button></div>
+    <button data-mode="survival"><strong>Survival</strong><small>Gather and build. Stay alive.</small></button>
+    <button data-mode="creative"><strong>Creative</strong><small>Fly and build without limits.</small></button>
+    <button data-mode="adventure"><strong>Adventure</strong><small>Explore without changing blocks.</small></button>
+    <button data-mode="spectator"><strong>Spectator</strong><small>Explore freely through the world.</small></button>
+  </section>
+
+  <div id="toast" role="status" aria-live="polite"></div>
+  <div id="crosshair" aria-hidden="true"><i></i><i></i></div>
+  <div id="startScreen">
+    <div class="start-card panel">
+      <div class="eyebrow">A LITTLE WORLD, YOURS TO SHAPE</div>
+      <h1>BLOCKBOUND</h1>
+      <p>Explore a living voxel world. Gather blocks, build a home, and play your way.</p>
+      <button id="playButton" class="primary-button">ENTER WORLD</button>
+      <div class="start-hint">Best with a keyboard and mouse</div>
+    </div>
+  </div>
+
+  <div id="hotbar" aria-label="Block inventory"></div>
+  <aside class="help panel">
+    <div><kbd>W A S D</kbd> Move <kbd>SPACE</kbd> Jump / fly</div>
+    <div><kbd>SHIFT</kbd> Fly down <kbd>MOUSE</kbd> Look</div>
+    <div><kbd>LEFT</kbd> Mine <kbd>RIGHT</kbd> Place</div>
+    <div><kbd>1–6</kbd> Select block <kbd>M</kbd> Modes</div>
+    <div><kbd>ESC</kbd> Pause <span class="help-note">Click world to resume</span></div>
+  </aside>
+
+  <nav id="touchControls" aria-label="Touch controls">
+    <div class="touch-pad">
+      <button data-key="w" class="touch-key up" aria-label="Move forward">▲</button>
+      <button data-key="a" class="touch-key left" aria-label="Move left">◀</button>
+      <button data-key="s" class="touch-key down" aria-label="Move backward">▼</button>
+      <button data-key="d" class="touch-key right" aria-label="Move right">▶</button>
+    </div>
+    <div class="touch-actions">
+      <button data-key="shift" class="touch-key" aria-label="Fly down">↓</button>
+      <button data-key=" " class="touch-key jump" aria-label="Jump or fly up">↑</button>
+    </div>
+  </nav>
+  <div id="fatalError" role="alert"></div>
+  <script src="game.js"></script>
+</body>
+</html>
